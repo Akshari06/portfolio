@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshari A | Resume</title>
+
+    <style>
+        :root {
+            --ink-black: #111315;        /* Crisp near-black from Journey screenshot */
+            --accent-teal: #17495e;      /* Deep slate-teal accent from "Journey" & timeline */
+            --ink-body: #2c353d;         /* Dark charcoal-slate for ATS readability */
+            --ink-muted: #5f6b76;        /* Neutral slate for subtitles & dates */
+            --rule-strong: #17495e;
+            --rule-subtle: #c6d0d8;
+            --rule-divider: #d7dee4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 12px;
+            background: #eeeeee;
+            color: var(--ink-body);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9pt;
+            line-height: 1.38;
+        }
+
+        .resume {
+            width: 100%;
+            max-width: 820px;
+            margin: auto;
+            padding: 30px 36px;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: left;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1.5px solid var(--rule-strong);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22pt;
+            font-weight: 700;
+            color: var(--ink-black);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .designation {
+            margin: 3px 0 0;
+            font-size: 8.8pt;
+            font-weight: 600;
+            color: var(--accent-teal);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* TWO-COLUMN BODY */
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 31% 69%;
+            gap: 0 24px;
+            align-items: start;
+        }
+
+        .sidebar {
+            border-right: 1px solid var(--rule-divider);
+            padding-right: 18px;
+        }
+
+        .main-col {
+            padding-left: 2px;
+        }
+
+        a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        a:hover {
+            color: var(--ink-black);
+            text-decoration: underline;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            margin-bottom: 13px;
+            text-align: left;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section h2 {
+            margin: 0 0 6px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid var(--rule-subtle);
+            font-size: 8.5pt;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+        }
+
+        .section h3 {
+            margin: 0 0 1px;
+            font-size: 8.6pt;
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+
+        .section p {
+            margin: 1px 0 4px;
+            font-size: 8.3pt;
+            line-height: 1.32;
+        }
+
+        .muted {
+            color: var(--ink-muted);
+            font-size: 7.8pt !important;
+        }
+
+        .muted strong {
+            color: var(--accent-teal);
+            font-weight: 700;
+        }
+
+        /* CONTACT LIST (SIDEBAR) */
+
+        .contact-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contact-list li {
+            margin-bottom: 4.5px;
+            font-size: 8pt;
+            line-height: 1.25;
+            color: var(--ink-body);
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 6.8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-teal);
+        }
+
+        /* SKILLS & STRENGTHS (SIDEBAR) */
+
+        .skill-group {
+            margin-bottom: 5.5px;
+        }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-title {
+            display: block;
+            font-size: 7.9pt;
+            font-weight: 700;
+            color: var(--ink-black);
+        }
+
+        .skill-items {
+            font-size: 7.9pt;
+            color: var(--ink-body);
+            line-height: 1.3;
+        }
+
+        /* EDUCATION (SIDEBAR) */
+
+        .education-item {
+            margin-bottom: 7.5px;
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* PROJECTS & BULLETS (MAIN COLUMN) */
+
+        .project-item {
+            margin-bottom: 7px;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .project-title-link {
+            color: var(--ink-black);
+            text-decoration: none;
+        }
+
+        .project-title-link:hover {
+            color: var(--accent-teal);
+            text-decoration: underline;
+        }
+
+        ul.bullets {
+            margin: 2px 0 0;
+            padding-left: 14px;
+        }
+
+        ul.bullets li {
+            margin-bottom: 2.5px;
+            font-size: 8pt;
+            line-height: 1.28;
+        }
+
+        ul.bullets li::marker {
+            color: var(--accent-teal);
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            max-width: 820px;
+            margin: 18px auto;
+            text-align: center;
+        }
+
+        .download-btn {
+            background: var(--accent-teal);
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .download-btn:hover {
+            background: var(--ink-black);
+        }
+
+        .back-link {
+            margin-left: 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 720px) {
+            .resume {
+                padding: 22px 18px;
+            }
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--rule-divider);
+                padding-right: 0;
+                padding-bottom: 14px;
+                margin-bottom: 16px;
+            }
+
+            .main-col {
+                padding-left: 0;
+            }
+        }
+
+        /* STRICT SINGLE-PAGE A4 PRINT */
+
+        @page {
+            size: A4 portrait;
+            margin: 7mm 8mm;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .actions {
+                display: none !important;
+            }
+
+            .resume {
+                width: 100% !important;
+                max-width: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .section,
+            .project-item,
+            .education-item {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .header {
+                padding-bottom: 6px;
+                margin-bottom: 9px;
+            }
+
+            .header h1 {
+                font-size: 18pt;
+                letter-spacing: 1.2px;
+            }
+
+            .designation {
+                font-size: 7.6pt;
+                letter-spacing: 1px;
+            }
+
+            .resume-grid {
+                grid-template-columns: 30% 70%;
+                gap: 0 16px;
+            }
+
+            .sidebar {
+                padding-right: 12px;
+            }
+
+            .section {
+                margin-bottom: 8px;
+            }
+
+            .section h2 {
+                font-size: 7.6pt;
+                margin-bottom: 4px;
+                padding-bottom: 2px;
+            }
+
+            .section h3,
+            .skill-title {
+                font-size: 7.5pt;
+            }
+
+            .section p,
+            .contact-list li,
+            .skill-items,
+            ul.bullets li {
+                font-size: 7pt;
+                line-height: 1.2;
+            }
+
+            .muted {
+                font-size: 6.7pt !important;
+            }
+
+            .contact-label {
+                font-size: 6pt;
+            }
+
+            .contact-list li {
+                margin-bottom: 3px;
+            }
+
+            .skill-group {
+                margin-bottom: 4px;
+            }
+
+            .education-item {
+                margin-bottom: 5px;
+            }
+
+            .project-item {
+                margin-bottom: 4.5px;
+            }
+
+            ul.bullets {
+                padding-left: 12px;
+            }
+
+            ul.bullets li {
+                margin-bottom: 1.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="resume">
+
+    <header class="header">
+        <h1>Akshari A</h1>
+        <p class="designation">Computer Science and Engineering Student</p>
+    </header>
+
+    <div class="resume-grid">
+
+        <aside class="sidebar">
+
+            <section class="section">
+                <h2>Contact</h2>
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-label">Location</span>
+                        Shivamogga, Karnataka
+                    </li>
+                    <li>
+                        <span class="contact-label">Phone</span>
+                        +91 8431574221
+                    </li>
+                    <li>
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:akshari200618@gmail.com">akshari200618@gmail.com</a>
+                    </li>
+                    <li>
+                        <span class="contact-label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/akshari-a-ccbp">linkedin.com/in/akshari-a-ccbp</a>
+                    </li>
+                    <li>
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com/Akshari06">github.com/Akshari06</a>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2>Technical Skills</h2>
+                <div class="skill-group">
+                    <span class="skill-title">Programming</span>
+                    <span class="skill-items">C, Python, Java</span>
+                </div>
+                <div class="skill-group">
+                    <span class="skill-title">Web Technologies</span>
+                    <span class="skill-items">HTML, CSS, JavaScript, Bootstrap</span>
+                </div>
+                <div class="skill-group">
+                    <span class="skill-title">Database</span>
+                    <span class="skill-items">SQL, Firebase</span>
+                </div>
+                <div class="skill-group">
+                    <span class="skill-title">Tools</span>
+                    <span class="skill-items">VS Code, Git, GitHub</span>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Core Strengths</h2>
+                <p class="skill-items">
+                    Problem-Solving, Quick Learning, Teamwork, Adaptability, Communication
+                </p>
+            </section>
+
+            <section class="section">
+                <h2>Education</h2>
+
+                <div class="education-item">
+                    <h3>B.E. – Computer Science &amp; Engineering</h3>
+                    <p>PES Institute of Technology and Management, Shivamogga</p>
+                    <p class="muted">Currently Pursuing</p>
+                </div>
+
+                <div class="education-item">
+                    <h3>Pre-University Course</h3>
+                    <p>Excellent Science and Commerce PU College</p>
+                    <p class="muted">2024</p>
+                </div>
+
+                <div class="education-item">
+                    <h3>SSLC</h3>
+                    <p>Kuvempu Vidyaniketan</p>
+                    <p class="muted">2022</p>
+                </div>
+            </section>
+
+        </aside>
+
+        <div class="main-col">
+
+            <section class="section">
+                <h2>Professional Summary</h2>
+                <p>
+                    Computer Science and Engineering student interested in software
+                    development, web technologies and problem-solving. Enjoys building
+                    practical projects, exploring new technologies and collaborating
+                    with others to develop useful solutions.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2>Projects</h2>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3>KiranaSetu – Hyperlocal Digital Marketplace</h3>
+                        <span class="muted">Ongoing</span>
+                    </div>
+                    <p>
+                        Connects customers with neighborhood kirana stores through multi-store
+                        product browsing and digital shopping.
+                    </p>
+                    <p class="muted">
+                        <strong>Tech:</strong> React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Firebase, Gemini API
+                    </p>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3>
+                            <a class="project-title-link" href="https://akshari06.github.io/pdf/" target="_blank" rel="noopener noreferrer">
+                                PDF Pro – AI-Powered Document Toolkit
+                            </a>
+                        </h3>
+                    </div>
+                    <p>
+                        Web toolkit for document management with AI-assisted writing,
+                        image generation, summarization, translation and PDF utilities.
+                    </p>
+                    <p class="muted">
+                        <strong>Tech:</strong> HTML, CSS, JavaScript, Gemini API
+                    </p>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3>
+                            <a class="project-title-link" href="https://akshari06.github.io/Web4food/" target="_blank" rel="noopener noreferrer">
+                                Web4Food
+                            </a>
+                        </h3>
+                    </div>
+                    <p>
+                        A food-focused web project created to provide an engaging and
+                        accessible online experience through a simple website interface.
+                    </p>
+                    <p class="muted">
+                        <strong>Tech:</strong> HTML, CSS, JavaScript
+                    </p>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-header">
+                        <h3>
+                            <a class="project-title-link" href="https://akshari06.github.io/Calculator/" target="_blank" rel="noopener noreferrer">
+                                Calculator
+                            </a>
+                        </h3>
+                    </div>
+                    <p>
+                        A simple and user-friendly calculator designed to perform basic
+                        mathematical operations with a clean and interactive interface.
+                    </p>
+                    <p class="muted">
+                        <strong>Tech:</strong> HTML, CSS, JavaScript
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Hackathons and Events</h2>
+                <ul class="bullets">
+                    <li>NxtWave × OpenAI 1st Hackathon – Selected at state level, S-Vyasa College, Bangalore.</li>
+                    <li>Smart India Hackathon 2026 – Selected through PESITM internal hackathon.</li>
+                    <li>ASTRIX 2026 – The Buildverse, two-day innovation challenge, PESITM.</li>
+                    <li>Hackathon organized by PES Institute of Technology and Management.</li>
+                    <li>THINK n BLINK Quiz – AIGNITE 2.0, AIT, Chikkamagaluru.</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2>Certifications</h2>
+                <ul class="bullets">
+                    <li>Fundamental AI Concepts – Microsoft Learn</li>
+                    <li>Basics of Python; Programming Fundamentals Using Python – Infosys Springboard</li>
+                    <li>Python Basics – Udemy</li>
+                    <li>CSS (Basic); SQL (Basic) – HackerRank</li>
+                    <li>Design a Dream Destination with AI – Microsoft Learn</li>
+                    <li>GenAI for UX Designers – Coursera</li>
+                    <li>Java 11 Essentials; Java Foundation Certification; Programming Using Java – Infosys Springboard</li>
+                    <li>Google Gemini Academy 2025 – Google</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2>Training and Volunteering</h2>
+                <ul class="bullets">
+                    <li>Career Orientation Workshop – ABC Technology Training and Upskilling with PESITM.</li>
+                    <li>30-hour Live Training Program on IoT, 24 March 2025 – 14 April 2025.</li>
+                    <li>Malnad Startup Summit 2025 – Event Volunteer; supported event coordination, logistics and startup activities.</li>
+                </ul>
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div class="actions">
+    <button class="download-btn" onclick="window.print()">Save Resume as PDF</button>
+    <a class="back-link" href="index.html">Back to Home</a>
+</div>
+
+</body>
+</html>
