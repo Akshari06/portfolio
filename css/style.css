@@ -94,3 +94,55 @@ body.dark{--bg:#111820;--surface:#1b2630;--text:#f1f4f6;--muted:#aab5bf;--line:#
     object-position: center;
     border-radius: 14px;
 }
+
+/* Contact Form Radio Button Alignment */
+
+.contact-form .contact-reason {
+    border: none;
+    padding: 0;
+    margin: 0 0 15px;
+    min-width: 0;
+}
+
+.contact-form .contact-reason legend {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.contact-form .reason-options {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.contact-form .reason-options label {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.contact-form .reason-options input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    .contact-form .reason-options {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+}

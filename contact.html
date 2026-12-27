@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -42,6 +43,7 @@
 
         <div class="contact-layout">
 
+            <!-- Contact Information -->
             <section>
 
                 <p class="lead">
@@ -84,23 +86,72 @@
 
             </section>
 
+            <!-- Contact Form -->
             <form class="contact-form" id="contactForm">
 
                 <label>
                     Your name
-                    <input name="name" required placeholder="Enter your name">
+                    <input type="text" name="name"
+                           placeholder="Enter your name"
+                           minlength="3" required>
                 </label>
 
                 <label>
                     Your email
-                    <input name="email" type="email" required
-                           placeholder="Enter your email">
+                    <input type="email" name="email"
+                           placeholder="Enter your email"
+                           required>
                 </label>
 
                 <label>
+                    Phone number
+                    <input type="tel" name="phone"
+                           placeholder="Enter your phone number"
+                           pattern="[6-9][0-9]{9}"
+                           title="Enter a valid 10-digit mobile number"
+                           required>
+                </label>
+
+                <!-- Reason for Contact -->
+                <fieldset class="contact-reason">
+
+                    <legend>Why do you want to connect?</legend>
+
+                    <div class="reason-options">
+
+                        <label>
+                            <input type="radio" name="reason"
+                                   value="Internship Opportunity" required>
+                            <span>Internship</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="reason"
+                                   value="Project Collaboration">
+                            <span>Project Collaboration</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="reason"
+                                   value="Technical Discussion">
+                            <span>Technical Discussion</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="reason"
+                                   value="Other">
+                            <span>Other</span>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <label>
                     Message
-                    <textarea name="message" rows="4" required
-                              placeholder="Write your message"></textarea>
+                    <textarea name="message" rows="4"
+                              placeholder="Write your message"
+                              minlength="10" required></textarea>
                 </label>
 
                 <button class="primary-btn" type="submit">
@@ -124,6 +175,43 @@
     </footer>
 
     <script src="js/script.js"></script>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                return;
+            }
+
+            const data = new FormData(contactForm);
+
+            const subject = "Portfolio Contact - " + data.get("reason");
+
+            const body =
+                "Name: " + data.get("name") + "\n" +
+                "Email: " + data.get("email") + "\n" +
+                "Phone: " + data.get("phone") + "\n" +
+                "Reason for Contact: " + data.get("reason") + "\n\n" +
+                "Message:\n" + data.get("message");
+
+            const mailLink =
+                "mailto:akshari200618@gmail.com" +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+            formMessage.textContent =
+                "Opening your email application...";
+
+            window.location.href = mailLink;
+
+        });
+    </script>
 
 </body>
 </html>
