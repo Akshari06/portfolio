@@ -140,9 +140,19 @@ body.dark{--bg:#111820;--surface:#1b2630;--text:#f1f4f6;--muted:#aab5bf;--line:#
 }
 
 /* Mobile adjustment */
-@media (max-width: 600px) {
-    .contact-form .reason-options {
-        flex-wrap: wrap;
-        gap: 10px 14px;
+@media (max-width: 680px) {
+    .about-art {
+        width: 300px !important;
+        height: 300px !important;
+        max-width: 100%;
+        margin: auto;
+    }
+
+    .about-photo {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover;
+        object-position: center 25%;
+        border-radius: 50%;
     }
 }
