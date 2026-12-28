@@ -59,8 +59,9 @@ body.dark{--bg:#111820;--surface:#1b2630;--text:#f1f4f6;--muted:#aab5bf;--line:#
 
 /* Mobile responsiveness */
 @media (max-width: 680px) {
-    .contact-page {
-        padding-top: 90px;
+    .about-art {
+        width: 300px !important;
+        height: 30px !important;
     }
 }
 
@@ -156,7 +157,23 @@ body.dark{--bg:#111820;--surface:#1b2630;--text:#f1f4f6;--muted:#aab5bf;--line:#
     }
 }
 @media (max-width: 680px) {
-    .contact-page {
-        padding-top: 90px;
+    .contact-form .reason-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 15px;
+        align-items: center;
+    }
+
+    .contact-form .reason-options label {
+        white-space: normal;
+        font-size: 12px;
+    }
+}
+@media (max-width: 680px) {
+    .contact-form,
+    .contact-form input,
+    .contact-form textarea {
+        max-width: 100%;
+        box-sizing: border-box;
     }
 }
