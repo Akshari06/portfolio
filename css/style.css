@@ -156,3 +156,8 @@ body.dark{--bg:#111820;--surface:#1b2630;--text:#f1f4f6;--muted:#aab5bf;--line:#
         border-radius: 50%;
     }
 }
+@media (max-width: 680px) {
+    .contact-page {
+        padding-top: 90px;
+    }
+}
